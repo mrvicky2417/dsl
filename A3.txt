@@ -1,0 +1,147 @@
+ #include <iostream>
+#include <cstring>
+using namespace std;
+
+struct record {
+    char name[10];
+    int telno;
+};
+
+int main() {
+    record lptelDir[10], qptelDir[10], dptelDir[10];
+
+    // Initialize all tables
+    for (int i = 0; i < 10; i++) {
+         
+        strcpy(lptelDir[i].name, "empty"); lptelDir[i].telno = -1;
+        strcpy(qptelDir[i].name, "empty"); qptelDir[i].telno = -1;
+        strcpy(dptelDir[i].name, "empty"); dptelDir[i].telno = -1;
+    }
+
+    int n;
+    cout << "How Many Records? ";
+    cin >> n;
+
+    for (int i = 0; i < n; i++) {
+        char Tempname[10];
+        int TempNo;
+
+        cout << "\nEnter Client Name: ";
+        cin >> Tempname;
+
+        cout << "Enter Telephone No of client: ";
+        cin >> TempNo;
+
+        // Hash function
+        int Total = 0;
+        for (int j = 0; Tempname[j] != '\0'; j++) Total += Tempname[j];
+        int h = Total % 10;
+
+
+        // -------- Linear Probing ----------
+        {
+            int inserted = 0;
+            for (int k = 0; k < 10; k++) {
+                int idx = (h + k) % 10;
+                if (strcmp(lptelDir[idx].name, "empty") == 0) {
+                    strcpy(lptelDir[idx].name, Tempname);
+                    lptelDir[idx].telno = TempNo;
+                    inserted = 1;
+                    break;
+                }
+            }
+            if (inserted == 0) cout << "No space in Linear Probing table\n";
+        }
+
+        // ------ Quadratic Probing -------
+        {
+            int inserted = 0;
+            for (int k = 0; k < 10; k++) {
+                int idx = (h + k * k) % 10;
+                if (strcmp(qptelDir[idx].name, "empty") == 0) {
+                    strcpy(qptelDir[idx].name, Tempname);
+                    qptelDir[idx].telno = TempNo;
+                    inserted = 1;
+                    break;
+                }
+            }
+            if (inserted == 0) cout << "No space in Quadratic Probing table\n";
+        }
+
+        // ----------------- Double Hashing -----------------
+        {
+            int h2 = 7 - (Total % 7); 
+            int inserted = 0;
+            for (int k = 0; k < 10; k++) {
+                int idx = (h + k * h2) % 10;
+                if (strcmp(dptelDir[idx].name, "empty") == 0) {
+                    strcpy(dptelDir[idx].name, Tempname);
+                    dptelDir[idx].telno = TempNo;
+                    inserted = 1;
+                    break;
+                }
+            }
+            if (inserted == 0) cout << "No space in Double Hashing table\n";
+        }
+    }
+    
+    
+    char searchName[10];
+    cout << "\nEnter name to search: ";
+    cin >> searchName;
+
+    int found = 0;
+    for (int i = 0; i < 10; i++) {
+        if (strcmp(lptelDir[i].name, searchName) == 0) {
+            cout << "Telephone No IN Table 1:" << lptelDir[i].telno << endl;
+            found = 1;
+            break;
+        }
+    }
+    if (!found) cout << "Tell NO IS NOT FOUND\n";
+    
+    found = 0;
+    for (int i = 0; i < 10; i++) {
+        if (strcmp(qptelDir[i].name, searchName) == 0) {
+            cout << "Telephone No In Table 2 :" << qptelDir[i].telno << endl;
+            found = 1;
+            break;
+        }
+    }
+    if (!found) cout << "Tell NO IS NOT FOUND\n";
+    
+    found = 0;
+    for (int i = 0; i < 10; i++) {
+        if (strcmp(dptelDir[i].name, searchName) == 0) {
+            cout << "Telephone No IN Table 3 :" << dptelDir[i].telno << endl;
+            found = 1;
+            break;
+        }
+    }
+    if (!found) cout << "Tell NO IS NOT FOUND\n";
+    
+    // ----------------- Menu -----------------
+    int choice;
+    cout << "\nChoose table to display and search:\n";
+    cout << "1. Linear Probing\n";
+    cout << "2. Quadratic Probing\n";
+    cout << "3. Double Hashing\n";
+    cout << "Enter choice: ";
+    cin >> choice;
+
+    // Display chosen table
+    cout << "\nName\t\tTel No:\n";
+    record *selectedTable = nullptr;
+    switch (choice) {
+        case 1: selectedTable = lptelDir; break;
+        case 2: selectedTable = qptelDir; break;
+        case 3: selectedTable = dptelDir; break;
+        default: cout << "Invalid choice!\n"; return 0;
+    }
+    for (int i = 0; i < 10; i++) {
+        cout << selectedTable[i].name << "\t\t" << selectedTable[i].telno << endl;
+    }
+
+ 
+    return 0;
+}

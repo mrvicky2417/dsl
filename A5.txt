@@ -1,0 +1,147 @@
+#include <iostream>
+using namespace std;
+
+struct node {
+    int seat;
+    int status; // 0 = available, 1 = booked
+    node* next;
+    node* prev;
+};
+
+node* temp, *nnode;
+node* A[10]; // 10 rows
+
+class Theatere {
+public:
+    node* head, *tail;
+    Theatere() {
+        head = tail = NULL;
+    }
+    void create();
+    void display();
+    void bookticket();
+    void cancelticket();
+};
+
+// Create 10 rows with 7 seats each
+void Theatere::create() {
+    for (int r = 1; r <= 10; r++) {
+        A[r - 1] = NULL;
+        tail = NULL;
+        for (int s = 1; s <= 7; s++) {
+            nnode = new node;
+            nnode->seat = s;
+            nnode->status = 0;
+            nnode->next = NULL;
+            nnode->prev = NULL;
+
+            if (A[r - 1] == NULL) {
+                A[r - 1] = nnode;
+                tail = nnode;
+            } else {
+                tail->next = nnode;
+                nnode->prev = tail;
+                tail = nnode;
+            }
+        }
+        cout << "Row " << r << " created successfully." << endl;
+    }
+}
+
+// Display all seats (available/booked)
+void Theatere::display() {
+    cout << "\n--- Seat Status (0 = Available, 1 = Booked) ---\n";
+    for (int r = 1; r <= 10; r++) {
+        temp = A[r - 1];
+        cout << "Row " << r << " : ";
+        while (temp != NULL) {
+            cout << temp->status << " ";
+            temp = temp->next;
+        }
+        cout << endl;
+    }
+}
+
+// Book a ticket
+void Theatere::bookticket() {
+    int row, seatno;
+    cout << "Enter row number (1-10): ";
+    cin >> row;
+    cout << "Enter seat number (1-7): ";
+    cin >> seatno;
+
+    if (row < 1 || row > 10 || seatno < 1 || seatno > 7) {
+        cout << "Invalid seat selection!" << endl;
+        return;
+    }
+
+    temp = A[row - 1];
+    while (temp != NULL) {
+        if (temp->seat == seatno) {
+            if (temp->status == 0) {
+                temp->status = 1;
+                cout << "✅ Seat " << seatno << " in Row " << row << " booked successfully!" << endl;
+            } else {
+                cout << "❌ Seat already booked!" << endl;
+            }
+            return;
+        }
+        temp = temp->next;
+    }
+}
+
+// Cancel a booked ticket
+void Theatere::cancelticket() {
+    int row, seatno;
+    cout << "Enter row number (1-10): ";
+    cin >> row;
+    cout << "Enter seat number (1-7): ";
+    cin >> seatno;
+
+    if (row < 1 || row > 10 || seatno < 1 || seatno > 7) {
+        cout << "Invalid seat selection!" << endl;
+        return;
+    }
+
+    temp = A[row - 1];
+    while (temp != NULL) {
+        if (temp->seat == seatno) {
+            if (temp->status == 1) {
+                temp->status = 0;
+                cout << "✅ Booking for Seat " << seatno << " in Row " << row << " cancelled!" << endl;
+            } else {
+                cout << "❌ Seat is already available (not booked)!" << endl;
+            }
+            return;
+        }
+        temp = temp->next;
+    }
+}
+
+// ---------- Main Function ----------
+int main() {
+    Theatere t;
+    int choice;
+
+    t.create();
+
+    do {
+        cout << "\n===== THEATER TICKET SYSTEM =====\n";
+        cout << "1. Display seat status\n";
+        cout << "2. Book a ticket\n";
+        cout << "3. Cancel a ticket\n";
+        cout << "4. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+        case 1: t.display(); break;
+        case 2: t.bookticket(); break;
+        case 3: t.cancelticket(); break;
+        case 4: cout << "Thank you for using the system!\n"; break;
+        default: cout << "Invalid choice! Try again.\n";
+        }
+    } while (choice != 4);
+
+    return 0;
+}

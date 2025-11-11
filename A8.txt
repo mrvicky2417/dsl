@@ -1,0 +1,99 @@
+#include<iostream>
+using namespace std;
+
+struct node {
+    int data;
+    node *left, *right;
+};
+
+node* createNode(int val) {
+    node* n = new node();
+    n->data = val;
+    n->left = n->right = NULL;
+    return n;
+}
+
+// Insert node
+node* insert(node* root, int val) {
+    if(root == NULL)
+        return createNode(val);
+    if(val < root->data)
+        root->left = insert(root->left, val);
+    else
+        root->right = insert(root->right, val);
+    return root;
+}
+
+// Find minimum value
+int findMin(node* root) {
+    if(root == NULL) return -1;
+    while(root->left != NULL)
+        root = root->left;
+    return root->data;
+}
+
+// Find height (longest path)
+int height(node* root) {
+    if(root == NULL)
+        return 0;
+    int l = height(root->left);
+    int r = height(root->right);
+    return 1 + max(l, r);
+}
+
+// Swap left and right children
+void swapTree(node* root) {
+    if(root == NULL) return;
+    swap(root->left, root->right);
+    swapTree(root->left);
+    swapTree(root->right);
+}
+
+// Search a value
+bool search(node* root, int key) {
+    if(root == NULL) return false;
+    if(root->data == key) return true;
+    if(key < root->data)
+        return search(root->left, key);
+    else
+        return search(root->right, key);
+}
+
+// Display inorder
+void inorder(node* root) {
+    if(root != NULL) {
+        inorder(root->left);
+        cout << root->data << " ";
+        inorder(root->right);
+    }
+}
+
+int main() {
+    node* root = NULL;
+    int n, val;
+    cout << "Enter number of nodes: ";
+    cin >> n;
+    cout << "Enter values: ";
+    for(int i = 0; i < n; i++) {
+        cin >> val;
+        root = insert(root, val);
+    }
+
+    cout << "Inorder Traversal: ";
+    inorder(root);
+    cout << endl;
+
+    cout << "Height of tree: " << height(root) << endl;
+    cout << "Minimum value: " << findMin(root) << endl;
+
+    cout << "Enter value to search: ";
+    cin >> val;
+    if(search(root, val))
+        cout << "Value found!" << endl;
+    else
+        cout << "Value not found!" << endl;
+
+    swapTree(root);
+    cout << "Tree after swapping left-right: ";
+    inorder(root);
+}

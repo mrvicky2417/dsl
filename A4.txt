@@ -1,0 +1,202 @@
+   #include<iostream>
+#include<cstring>
+using namespace std;
+
+struct node{
+	int prn;
+	string name;
+	node*next;
+};
+node*temp,*temp1,*temp2,*nnode;
+class SLLpc{
+	public:
+		node*head,*tail;
+		SLLpc(){
+			head=tail=NULL;
+		}
+	void create();
+	void display();
+	void InsH();
+	void InsT();
+	void InsM();
+	void DelH();
+	void DelT();
+	void DelM();
+	void Count();
+	void concat(SLLpc &c2);
+}; 
+
+
+void SLLpc::create(){
+    char ch;
+	do{ 
+		nnode = new node;
+		nnode->next=NULL;
+		cout<<" \nEnter PRN :";
+		cin>>nnode->prn;
+		cout<<"Enter Name :";
+		cin>>nnode->name;
+		
+		if(head==NULL){
+		    head=tail=nnode;
+		}
+		else{
+		    tail->next=nnode;
+		    tail=nnode;
+		}
+		
+		cout<<"Do You wanna add more y/n";
+		cin>>ch;
+			
+		}while(ch=='y'|ch=='Y');
+		
+}
+void SLLpc::display(){
+    if(head==NULL){
+        cout<<"\n Club is Empty";
+    }
+    else{
+        cout<<"\nPRN \t NAME"<<endl;
+        temp=head;
+        while(temp!=NULL){
+            cout<<temp->prn<<"    "<<temp->name<<endl;
+            temp=temp->next;
+        }
+    }
+    
+}
+void SLLpc::InsH(){
+    cout<<"****IN INSERTION****"<<endl;
+    nnode=new node;
+    nnode->next=NULL;
+    cout<<"Enter Name to place At Head: ";
+    cin>>nnode->name;
+    cout<<"Enter PRN :";
+    cin>>nnode->prn;
+    
+    nnode->next=head;
+    head=nnode;
+}
+void SLLpc::InsT(){
+    nnode=new node;
+    nnode->next=NULL;
+    cout<<"Enter Name to place At Tail: ";
+    cin>>nnode->name;
+    cout<<"Enter PRN :";
+    cin>>nnode->prn;
+    
+    tail->next=nnode;
+    tail=nnode;
+}
+void SLLpc::InsM(){
+    nnode=new node;
+    nnode->next=NULL;
+    cout<<"Enter New Name to place MIDDLE :  ";
+    cin>>nnode->name;
+    cout<<"Enter PRN : ";
+    cin>>nnode->prn;
+    cout<<"ENTER KEY : ";
+    int key;
+    cin>>key;
+    
+    temp=head;
+    while(temp->prn!=key){
+        temp=temp->next;
+    }
+    
+    temp1=temp->next;
+    nnode->next=temp1;
+    temp->next=nnode;
+    
+}
+//In deletion
+void SLLpc::DelH(){
+    cout<<"****WE ARE IN DELETION****"<<endl;
+    temp=head; 
+    cout<<"___Deleted Head Data___";
+    head=temp->next;
+    delete temp;
+}
+void SLLpc::DelT(){
+    cout<<"___Deleted Tail Data____"<<endl;
+    temp=head;
+    while(temp->next!=tail){
+        temp=temp->next;
+    }
+    temp1=temp->next;
+    delete temp1;
+    tail=temp;
+    tail->next=NULL;
+}
+void SLLpc::DelM() {
+    cout << "___Which Data Do You Want To Delete____" << endl;
+    cout << "Enter KEY (PRN): ";
+    int key;
+    cin >> key;
+
+    temp= head, temp1= NULL;
+    while (temp->prn != key) {
+        temp1 = temp;
+        temp = temp->next;
+    }
+    temp1->next = temp->next;
+    if (temp == tail) {   
+        tail = temp1;
+    }
+    delete temp;
+    cout << "Node with PRN " << key << " deleted successfully." << endl;
+}
+void SLLpc::Count(){
+    int c=0;
+    temp=head;
+    while(temp!=NULL){
+        temp=temp->next;
+        c++;
+    }
+    cout << "Total Count Is :" <<c;
+}
+void SLLpc::concat(SLLpc &c2) {
+    if (head == NULL) {
+        // If first list is empty, simply point head & tail to c2
+        head = c2.head;
+        tail = c2.tail;
+    }
+    else if (c2.head == NULL) {
+        // If second list is empty, do nothing
+        return;
+    }
+    else {
+        // Link last node of 1st list to head of 2nd list
+        tail->next = c2.head;
+        tail = c2.tail;  // update tail pointer
+    }
+}
+int main(){
+	SLLpc l1,l2;
+	cout<<"Welcome to club";
+	l1.create();
+	l1.display();
+	l1.InsH();
+	l1.display();
+	l1.InsT();
+	l1.display();
+	l1.InsM();
+	l1.display();
+	l1.DelH();
+	l1.display();
+	l1.DelT();
+	l1.display();
+	l1.DelM();
+	l1.display();
+	l1.Count();
+	
+	cout << "\nWelcome to 2nd club";
+    l2.create();
+	l2.display();
+	cout << "\nConcatenating Club 2 into Club 1..." << endl;
+    l1.concat(l2);    
+    cout << "\nAfter Concatenation:" << endl;
+    l1.display();
+	 
+	return 0;
+}

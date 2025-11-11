@@ -1,0 +1,161 @@
+#include<iostream>
+using namespace std;
+
+class wellP 
+{
+    public:
+        int max, top;
+        char st[10];       
+        wellP()
+        {
+            max = 10;
+            top = -1;
+        }
+        
+        int IsEmpty();
+        int IsFull();
+        void push(char);
+        char pop();
+        char getTop();
+        void check(); 
+};
+
+char expr[20];  
+
+int wellP::IsEmpty()
+{
+    if(top == -1)
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+int wellP::IsFull()
+{
+    if(top == max - 1)
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+void wellP::push(char e)
+{
+    if(!IsFull())
+    {
+        top++;
+        st[top] = e;
+    }
+    else
+    {
+        cout << "stack is overflow";
+    }
+}
+
+char wellP::pop()
+{
+    char temp;
+    if(!IsEmpty())
+    {
+        temp = st[top];
+        top = top - 1;
+        return temp;
+    }
+    else
+    {
+        return -1;
+    }
+}
+
+char wellP::getTop()
+{
+    if(!IsEmpty())
+    {
+        cout << "\n top most element is :" << st[top] << endl;
+        return st[top];
+    }
+    else
+    {
+        cout << "\n stack is empty";
+        return -1;
+    }
+}
+
+void wellP::check()
+{
+    int i = 0;
+    int flag = 0;
+    char ch;
+    while(expr[i] != '\0')
+    {
+        ch = expr[i];
+        if(ch == '(' || ch == '[' || ch == '{')
+        {
+            push(ch);
+        }
+        if(ch == ')' || ch == ']' || ch == '}')
+        {
+            switch(ch)
+            {
+                case ')':
+                    if(IsEmpty() || getTop() != '(')
+                    {
+                        flag = 1;
+                        break;
+                    }
+                    else
+                    {
+                        pop();
+                    }
+                    break;
+                case ']':
+                    if(IsEmpty() || getTop() != '[')
+                    {
+                        flag = 1;
+                        break;
+                    }
+                    else
+                    {
+                        pop();
+                    }
+                    break;
+                case '}':
+                    if(IsEmpty() || getTop() != '{')
+                    {
+                        flag = 1;
+                        break;
+                    }
+                    else
+                    {
+                        pop();
+                    }
+                    break;
+            }
+        }
+        i++;
+    }
+    if(flag == 0 && IsEmpty())
+    {
+        cout << "Given expression is well parenthesiezed";
+    }
+    else
+    {
+        cout << "Given expression is not well parenthesiezed";
+    }
+}
+
+int main()
+{
+    wellP P1;
+    cout << "\n Enter expression:" << endl;
+    cin >> expr;
+    P1.check();
+    return 0;
+}

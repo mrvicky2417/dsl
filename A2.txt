@@ -1,0 +1,109 @@
+ #include <iostream>
+using namespace std;
+
+int main() {
+    int n, i, j, pass;
+
+     
+    cout << "Enter number of elements for Bubble Sort: ";
+    cin >> n;
+
+    int arr[n];
+    cout << "Enter " << n << " elements: ";
+    for (i = 0; i < n; i++)
+        cin >> arr[i];
+
+    cout << "\nOriginal Array: ";
+    for (i = 0; i < n; i++)
+        cout << arr[i] << " ";
+
+    pass = 0;
+    bool swapped;
+
+    for (i = 0; i < n - 1; i++) {
+        swapped = 0;
+
+        for (j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+                swapped = 1;
+            }
+        }
+
+        pass++;
+        cout << "\nPass " << pass << ": ";
+        for (int k = 0; k < n; k++)
+            cout << arr[k] << " ";
+
+        if (swapped==0)
+            break;
+    }
+
+    cout << "\nTotal number of passes: " << pass << endl;
+    cout << "Sorted array (Bubble Sort): ";
+    for (i = 0; i < n; i++)
+        cout << arr[i] << " ";
+
+cout<<"\nAcending order";
+for(i=0;i<n;i++){
+    cout<<arr[i]<<"  ";
+}
+
+cout<<"\ntop 5"<<endl;
+for(i=n-1;i>=n-5;i--){
+    cout<<arr[i]<<" ";
+}
+
+
+    
+    cout << "\n\n** IN SELECTION SORT **" << endl;
+    cout << "Enter number of elements for Selection Sort: ";
+    cin >> n;
+
+    int v[n];
+    cout << "Enter " << n << " elements: ";
+    for (i = 0; i < n; i++)
+        cin >> v[i];
+
+    cout << "\nOriginal Array: ";
+    for (i = 0; i < n; i++)
+        cout << v[i] << " ";
+
+    for (i = 0; i < n - 1; i++) {
+        int minI = i;
+        for (j = i + 1; j < n; j++) {
+            if (v[j] < v[minI]) {
+                minI = j;
+            }
+        }
+
+        
+        int temp = v[i];
+        v[i] = v[minI];
+        v[minI] = temp;
+
+        cout << "\nPass " << (i + 1) << ": ";
+        for (int i = 0; i < n; i++)
+            cout << v[i] << " ";
+    }
+
+    cout << "\nSorted array (Selection Sort): ";
+    for (i = 0; i < n; i++)
+        cout << v[i] << " ";
+
+cout<<"\nAcending order";
+for(i=0;i<n;i++){
+    cout<<v[i]<<"  ";
+}
+
+cout<<"\ntop 5"<<endl;
+for(i=n-1;i>=n-5;i--){
+    cout<<v[i]<<" ";
+}
+
+    cout << endl;
+    return 0;
+}
